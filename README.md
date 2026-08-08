@@ -65,21 +65,35 @@ blog/
 
 ## 部署到 GitHub Pages
 
-1. 在 GitHub 上新建一个仓库（建议仓库名用 `gml25103.github.io`，或任意名字）；
-2. 把 `blog/` 里的**所有内容**（不是 blog 文件夹本身）上传到仓库的 `main` 分支：
+> 本项目已初始化好 Git 仓库（`main` 分支）并完成首次提交，远端地址也已配好。
+> 你只需要：**① 注册 GitHub 账号 → ② 登录 → ③ 运行一键脚本**。
+
+### 快速方式（一键脚本）
+
+1. 注册 GitHub 账号（https://github.com/signup）；
+2. 登录：安装 GitHub CLI 后运行 `gh auth login`（浏览器完成登录），或安装 GitHub Desktop 登录；
+3. 在 `blog/` 目录运行：
 
    ```bash
-   cd blog
-   git init
-   git add .
-   git commit -m "init blog"
-   git branch -M main
-   git remote add origin https://github.com/gml25103/你的仓库名.git
+   ./deploy.sh
+   ```
+
+   脚本会自动创建仓库 `gml25103.github.io` 并推送代码。
+
+### 手动方式
+
+1. 注册并登录 GitHub；
+2. 打开 https://github.com/new 新建**公开**仓库，仓库名填 `gml25103.github.io`；
+3. 在 `blog/` 目录运行（推送时按提示输入账号，密码处粘贴你的 Personal Access Token）：
+
+   ```bash
    git push -u origin main
    ```
 
-3. 打开仓库 **Settings → Pages**，在「Build and deployment」里把 Source 选为 **GitHub Actions**；
-4. 推送后，仓库的 **Actions** 标签页会自动开始构建。第一次构建成功后，你的网站就上线了。
+### 推送后
+
+4. 打开仓库 **Settings → Pages**，在「Build and deployment」里把 Source 选为 **GitHub Actions**；
+5. 等 Actions 构建完成（约 1 分钟），访问 `https://gml25103.github.io/` 即可看到你的博客。
 
 ## 修改博客基本信息
 
