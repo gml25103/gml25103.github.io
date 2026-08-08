@@ -1,0 +1,16 @@
+{{ define "main" }}
+<section class="section about-page">
+  <div class="about-card">
+    <img class="avatar" src="{{ .Site.Params.avatar | default "/images/avatar.svg" | relURL }}" alt="{{ .Site.Params.author }}">
+    <h1 class="page-title">{{ .Title }}</h1>
+    <div class="post-content">
+      {{ .Content }}
+    </div>
+    <div class="about-links">
+      {{ with .Site.Params.github }}<a class="btn btn-outline" href="{{ . }}">GitHub</a>{{ end }}
+      {{ with .Site.Params.email }}<a class="btn btn-outline" href="mailto:{{ . }}">邮箱</a>{{ end }}
+      {{ with .Site.Params.twitter }}<a class="btn btn-outline" href="{{ . }}">Twitter / X</a>{{ end }}
+    </div>
+  </div>
+</section>
+{{ end }}

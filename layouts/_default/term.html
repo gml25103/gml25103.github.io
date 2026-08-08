@@ -1,0 +1,11 @@
+{{/* 单个标签下的文章 /tags/xxx/ */}}
+{{ define "main" }}
+<section class="section">
+  <h1 class="page-title">标签：{{ .Title }} <span class="muted">({{ len .Pages }})</span></h1>
+  <div class="post-list">
+    {{ range .Pages }}
+      {{ partial "post-list.html" . }}
+    {{ end }}
+  </div>
+</section>
+{{ end }}

@@ -1,0 +1,23 @@
+{{/* 评论区（Giscus）：需在 hugo.toml 配置后才显示 */}}
+{{ if and .Site.Params.giscusRepo .Site.Params.giscusRepoId }}
+<section class="comments" id="comments">
+  <h2 class="section-title">评论</h2>
+  <div class="giscus"></div>
+</section>
+<script src="https://giscus.app/client.js"
+  data-repo="{{ .Site.Params.giscusRepo }}"
+  data-repo-id="{{ .Site.Params.giscusRepoId }}"
+  data-category="{{ .Site.Params.giscusCategory }}"
+  data-category-id="{{ .Site.Params.giscusCategoryId }}"
+  data-mapping="pathname"
+  data-strict="0"
+  data-reactions-enabled="1"
+  data-emit-metadata="0"
+  data-input-position="top"
+  data-theme="preferred_color_scheme"
+  data-lang="{{ .Site.Params.giscusLang }}"
+  data-loading="lazy"
+  crossorigin="anonymous"
+  async>
+</script>
+{{ end }}

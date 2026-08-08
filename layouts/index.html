@@ -1,0 +1,24 @@
+{{ define "main" }}
+<section class="hero">
+  <p class="hero-eyebrow">你好，我是 {{ .Site.Params.author }}</p>
+  <h1 class="hero-title">{{ .Site.Title }}</h1>
+  <p class="hero-sub">{{ .Site.Params.description }}</p>
+</section>
+
+<section class="section">
+  <h2 class="section-title">最新文章</h2>
+  {{ $posts := where .Site.RegularPages "Type" "posts" }}
+  <div class="post-list">
+    {{ range $posts }}
+      {{ partial "post-list.html" . }}
+    {{ end }}
+  </div>
+  {{ if gt (len $posts) 0 }}
+  <div class="more-link">
+    <a href="{{ "archive" | relURL }}">查看全部归档 →</a>
+  </div>
+  {{ else }}
+  <p class="muted">还没有文章，去 <code>content/posts/</code> 写第一篇吧。</p>
+  {{ end }}
+</section>
+{{ end }}

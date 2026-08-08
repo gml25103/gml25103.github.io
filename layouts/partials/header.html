@@ -1,0 +1,17 @@
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="{{ "" | relURL }}">{{ .Site.Title }}</a>
+    <nav class="nav-links" id="navLinks" aria-label="主导航">
+      {{ $current := .RelPermalink }}
+      <a href="{{ "" | relURL }}"{{ if eq $current "/" }} class="active"{{ end }}>首页</a>
+      <a href="{{ "archive" | relURL }}"{{ if eq $current "/archive/" }} class="active"{{ end }}>归档</a>
+      <a href="{{ "tags" | relURL }}"{{ if hasPrefix $current "/tags/" }} class="active"{{ end }}>标签</a>
+      <a href="{{ "about" | relURL }}"{{ if eq $current "/about/" }} class="active"{{ end }}>关于</a>
+      <a href="{{ "search" | relURL }}"{{ if eq $current "/search/" }} class="active"{{ end }}>搜索</a>
+    </nav>
+    <div class="nav-actions">
+      <button class="theme-toggle" id="themeToggle" aria-label="切换深浅色模式" title="切换深浅色模式">🌙</button>
+      <button class="nav-toggle" id="navToggle" aria-label="打开菜单" aria-expanded="false">☰</button>
+    </div>
+  </div>
+</header>

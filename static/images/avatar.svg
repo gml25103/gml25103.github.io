@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#0071e3"/>
+      <stop offset="1" stop-color="#2997ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="240" height="240" rx="120" fill="url(#g)"/>
+  <circle cx="120" cy="96" r="34" fill="#ffffff" opacity="0.95"/>
+  <path d="M52 196c6-40 34-60 68-60s62 20 68 60" fill="#ffffff" opacity="0.95"/>
+  <text x="120" y="232" font-family="PingFang SC, sans-serif" font-size="12" fill="#ffffff" text-anchor="middle" opacity="0.7">替换为你的头像</text>
+</svg>

@@ -1,0 +1,47 @@
+# ============================================================
+# 个人博客站点配置
+# 修改这里即可完成博客的个性化设置（博客名、简介、社交链接等）
+# ============================================================
+
+# TODO: 部署后改成你的 GitHub Pages 地址，例如 https://yourname.github.io/
+baseURL = 'https://gml25103.github.io/'
+title = '我的博客'
+languageCode = 'zh-CN'
+enableRobotsTXT = true
+
+# 每页展示的文章数
+[pagination]
+  pagerSize = 10
+
+# 首页额外输出 JSON（供搜索用）与 RSS 订阅源
+[outputs]
+  home = ['HTML', 'RSS', 'JSON']
+
+# 分类法：只启用 tags
+[taxonomies]
+  tag = 'tags'
+
+# 代码高亮（Hugo 内置 Chroma）
+[markup.highlight]
+  codeFences = true
+  lineNos = false
+  style = 'github'
+
+[params]
+  # ===== 基本信息（改这里） =====
+  author = '爱吃香菜'
+  description = '记录技术、生活与光影的私人角落。'
+  avatar = '/images/avatar.svg'   # 头像，把图片放进 static/images/ 后改路径
+
+  # ===== 社交链接（留空则页脚不显示） =====
+  github = 'https://github.com/gml25103'
+  email = ''                       # 暂不公开，填了会显示在页脚
+  twitter = ''
+
+  # ===== 评论区（Giscus，可选） =====
+  # 教程见 README「配置评论」。未填写时评论区不会显示。
+  giscusRepo = ''              # 格式：用户名/仓库名
+  giscusRepoId = ''            # 仓库 ID
+  giscusCategory = 'Announcements'
+  giscusCategoryId = ''        # 分类 ID
+  giscusLang = 'zh-CN'

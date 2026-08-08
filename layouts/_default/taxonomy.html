@@ -1,0 +1,14 @@
+{{/* 标签列表页 /tags/ */}}
+{{ define "main" }}
+<section class="section">
+  <h1 class="page-title">标签</h1>
+  <p class="muted">按标签浏览全部文章</p>
+  <div class="tag-cloud">
+    {{ range .Site.Taxonomies.tags.ByCount }}
+    <a class="tag tag-lg" href="{{ .Page.RelPermalink }}">
+      {{ .Page.Title }}<span class="tag-count">{{ .Count }}</span>
+    </a>
+    {{ end }}
+  </div>
+</section>
+{{ end }}

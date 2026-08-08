@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="section search-page">
+  <h1 class="page-title">搜索</h1>
+  <div class="search-box">
+    <input type="search" id="searchInput" placeholder="输入关键词搜索文章…" autocomplete="off" disabled>
+  </div>
+  <p class="muted search-status" id="searchStatus">正在加载搜索索引…</p>
+  <div id="searchResults" class="post-list"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/fuse.js@7.0.0/dist/fuse.basic.min.js"></script>
+{{ $searchJs := resources.Get "js/search.js" }}
+{{ if $searchJs }}<script src="{{ $searchJs.RelPermalink }}"></script>{{ end }}
+{{ end }}

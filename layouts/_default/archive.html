@@ -1,0 +1,19 @@
+{{ define "main" }}
+<section class="section">
+  <h1 class="page-title">归档</h1>
+  {{ $posts := where .Site.RegularPages "Type" "posts" }}
+  {{ range $posts.GroupByDate "2006" }}
+  <div class="archive-year">
+    <h2 class="archive-year-title">{{ .Key }} <span class="muted">({{ len .Pages }})</span></h2>
+    <ul class="archive-list">
+      {{ range .Pages }}
+      <li>
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "01-02" }}</time>
+        <a href="{{ .Permalink }}">{{ .Title }}</a>
+      </li>
+      {{ end }}
+    </ul>
+  </div>
+  {{ end }}
+</section>
+{{ end }}

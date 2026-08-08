@@ -1,0 +1,33 @@
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-col">
+        <h4>站点</h4>
+        <a href="{{ "" | relURL }}">首页</a>
+        <a href="{{ "archive" | relURL }}">归档</a>
+        <a href="{{ "tags" | relURL }}">标签</a>
+        <a href="{{ "about" | relURL }}">关于我</a>
+      </div>
+      <div class="footer-col">
+        <h4>发现</h4>
+        <a href="{{ "search" | relURL }}">站内搜索</a>
+        <a href="{{ "index.xml" | relURL }}">RSS 订阅</a>
+        <a href="{{ "posts" | relURL }}">全部文章</a>
+      </div>
+      <div class="footer-col">
+        <h4>社交</h4>
+        {{ with .Site.Params.github }}<a href="{{ . }}" rel="me">GitHub</a>{{ end }}
+        {{ with .Site.Params.email }}<a href="mailto:{{ . }}">邮箱</a>{{ end }}
+        {{ with .Site.Params.twitter }}<a href="{{ . }}" rel="me">Twitter / X</a>{{ end }}
+      </div>
+      <div class="footer-col footer-about">
+        <h4>{{ .Site.Title }}</h4>
+        <p>{{ .Site.Params.description }}</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© {{ now.Year }} {{ .Site.Params.author }} · 保留所有权利</span>
+      <a href="#top">回到顶部 ↑</a>
+    </div>
+  </div>
+</footer>
