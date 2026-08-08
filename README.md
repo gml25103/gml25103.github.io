@@ -68,6 +68,18 @@ blog/
 > 本项目已初始化好 Git 仓库（`main` 分支）并完成首次提交，远端地址也已配好。
 > 你只需要：**① 注册 GitHub 账号 → ② 登录 → ③ 运行一键脚本**。
 
+### ⚠️ 第一步：确认你的 GitHub 用户名
+
+你的账号邮箱是 `gml25103@gmail.com`，但**用户名 ≠ 邮箱**。用户名是 `github.com/` 后面那串字符（不含 `@`）。
+
+1. 登录 github.com，点头像 → 进入个人主页；
+2. 复制地址栏 `github.com/` 后面的字符，那就是你的用户名；
+3. 如果用户名**不是** `gml25103`，请把下列 3 处里的 `gml25103` 全部替换成你的真实用户名：
+   - `hugo.toml` → `baseURL` 一行的 `https://gml25103.github.io/`
+   - `deploy.sh` → 第 14 行的 `USERNAME="gml25103"`
+   - 下面手动方式里 `git push -u origin main` 前，把远端改一下：`git remote set-url origin https://github.com/你的用户名/gml25103.github.io.git`
+   - （重新构建后推送即可，无需其他改动）
+
 ### 快速方式（一键脚本）
 
 1. 注册 GitHub 账号（https://github.com/signup）；
