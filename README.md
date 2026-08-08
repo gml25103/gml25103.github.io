@@ -80,17 +80,21 @@ blog/
    - 下面手动方式里 `git push -u origin main` 前，把远端改一下：`git remote set-url origin https://github.com/你的用户名/gml25103.github.io.git`
    - （重新构建后推送即可，无需其他改动）
 
-### 快速方式（一键脚本）
+### 快速方式（一键脚本，推荐）
 
-1. 注册 GitHub 账号（https://github.com/signup）；
-2. 登录：安装 GitHub CLI 后运行 `gh auth login`（浏览器完成登录），或安装 GitHub Desktop 登录；
-3. 在 `blog/` 目录运行：
+> 已为你预装 GitHub 官方命令行工具 `gh`（在工作区 `tools/gh/bin/gh`），并配置好一键脚本。
+
+1. 登录你的 GitHub 账号（未注册先去 https://github.com/signup 注册）；
+2. 在 `blog/` 目录运行：
 
    ```bash
    ./deploy.sh
    ```
 
-   脚本会自动创建仓库 `gml25103.github.io` 并推送代码。
+   脚本会自动：
+   - 检测到未登录时，引导你**登录 GitHub**（按提示选 GitHub.com → HTTPS → 浏览器登录，输入一次性验证码即可，仅此一次）；
+   - 自动创建公开仓库 `gml25103.github.io`；
+   - 自动推送代码，之后 push 全程免密。
 
 ### 手动方式
 
